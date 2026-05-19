@@ -1,0 +1,16 @@
+<ion-list>
+  <ion-item *ngFor="let p of publicaciones">
+    <ion-thumbnail slot="start">
+      <ion-img [src]="p.fotoBase64 || 'assets/icon/favicon.png'"></ion-img>
+    </ion-thumbnail>
+    <ion-label>
+      <h2><strong>{{ p.titulo }}</strong></h2>
+      <p>{{ p.descripcion }}</p>
+      <p><ion-note>{{ p.fecha | date: 'dd/MM/yyyy HH:mm' }}</ion-note></p>
+    </ion-label>
+    <ion-button slot="end" fill="clear" color="danger" (click)="eliminar.emit(p.id)">
+      <ion-icon name="trash-outline"></ion-icon>
+    </ion-button>
+  </ion-item>
+</ion-list>
+<p *ngIf="publicaciones.length === 0" class="ion-text-center ion-padding">No hay registros.</p>

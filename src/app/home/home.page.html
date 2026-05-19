@@ -1,20 +1,46 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start" *ngIf="vistaActual === 'formulario'">
+      <ion-button (click)="cambiarPantalla('lista')" color="light" style="--color: #ffffff;">
+        <ion-icon slot="icon-only" name="arrow-back" style="color: #ffffff !important;"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title style="color: #ffffff;">Peor es Nada</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content>
+  <app-lista-avisos 
+    *ngIf="vistaActual === 'lista'" 
+    [publicaciones]="listaPublicaciones"
+    (eliminar)="abrirModalEliminar($event)">
+  </app-lista-avisos>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
-  </div>
+  <app-formulario-aviso 
+    *ngIf="vistaActual === 'formulario'"
+    (avisoCreado)="procesarNuevoAviso($event)"
+    (volver)="cambiarPantalla('lista')">
+  </app-formulario-aviso>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed" *ngIf="vistaActual === 'lista'">
+    <ion-fab-button (click)="cambiarPantalla('formulario')">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+  <ion-modal #modalConfirmacion [initialBreakpoint]="0.30" [breakpoints]="[0, 0.30]">
+    <ng-template>
+      <ion-content class="ion-padding ion-text-center">
+        <h3><strong>¿Eliminar aviso?</strong></h3>
+        <ion-row style="margin-top: 15px;">
+          <ion-col size="6">
+            <ion-button expand="block" color="light" (click)="modalConfirmacion.dismiss()">No</ion-button>
+          </ion-col>
+          <ion-col size="6">
+            <ion-button expand="block" color="danger" (click)="confirmarEliminacion()">Sí</ion-button>
+          </ion-col>
+        </ion-row>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
 </ion-content>

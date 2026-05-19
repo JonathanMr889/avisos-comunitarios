@@ -1,0 +1,32 @@
+<form [formGroup]="formulario" (ngSubmit)="enviar()" class="ion-padding">
+  
+  <ion-item>
+    <ion-label position="stacked">Título</ion-label>
+    <ion-input formControlName="titulo" placeholder="Mínimo 5 letras"></ion-input>
+  </ion-item>
+  <p *ngIf="formulario.get('titulo')?.invalid && formulario.get('titulo')?.touched" style="color: #ff4961; padding-left: 16px; font-size: 14px; margin-top: 5px;">
+    * El título debe tener al menos 5 letras
+  </p>
+
+  <ion-item class="ion-margin-top">
+    <ion-label position="stacked">Descripción</ion-label>
+    <ion-textarea formControlName="descripcion" rows="4" placeholder="Mínimo 20 letras"></ion-textarea>
+  </ion-item>
+  <p *ngIf="formulario.get('descripcion')?.invalid && formulario.get('descripcion')?.touched" style="color: #ff4961; padding-left: 16px; font-size: 14px; margin-top: 5px;">
+    * La descripción debe tener al menos 20 letras
+  </p>
+
+  <ion-button type="button" expand="block" color="dark" class="ion-margin-top" (click)="tomarFoto()">
+    <ion-icon slot="start" name="camera"></ion-icon> Tomar Foto
+  </ion-button>
+  <ion-img *ngIf="foto" [src]="foto" style="max-height: 100px; margin-top: 10px; border-radius: 8px;"></ion-img>
+
+  <ion-button type="submit" expand="block" class="ion-margin-top" [disabled]="formulario.invalid">
+    Guardar Publicación
+  </ion-button>
+
+  <ion-button type="button" expand="block" fill="clear" color="medium" class="ion-margin-top" (click)="cancelar()">
+    Volver al Listado
+  </ion-button>
+
+</form>
